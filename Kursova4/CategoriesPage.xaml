@@ -1,0 +1,42 @@
+﻿<Page x:Class="Kursova4.CategoriesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="CategoriesPage">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+        <Button Content="Додати категорію"
+                Width="150"
+                Height="30"
+                Click="AddCategory_Click"/>
+            
+        <Button Content="Видалити"
+            Width="120"
+            Height="30"
+            Click="DeleteCategories_Click"/>
+
+        </StackPanel>
+        <DataGrid
+            x:Name="CategoriesGrid"
+            Grid.Row="1"
+            AutoGenerateColumns="False"
+            Margin="0,10,0,0"
+            IsReadOnly="True">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Назва категорії"
+                                    Binding="{Binding Name}"
+                                    Width="*"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+
+</Page>
